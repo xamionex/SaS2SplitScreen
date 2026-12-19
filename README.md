@@ -20,6 +20,10 @@ Optional (both off by default), under the **Auto-Disable** tab in Mod Options. W
 
 Players on different layers (for example one inside a cave) are never merged. The exact size of one screen in meters is written to the log as `[Splitscreen] Auto-disable scale`.
 
+## Sound
+
+Sound Panning picks how positional sounds are placed in co-op: Nearest Player (default), Centered, or Screen Halves (P1 left, P2 right).
+
 ## Camera takeovers
 
 Boss intros, boss arenas, focus shots (cutscenes, NPC conversations, deaths), big messages and resting move the camera in vanilla. \

@@ -82,6 +82,8 @@ public class SaS2SplitScreen : BasePlugin
             category, "Auto-Disable Distance", order += 1, acceptableValues: GlobalSettings.DistanceModes);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.AutoDisableCustomDistance, "Splitscreen",
             category, "Custom Distance (meters)", order += 1);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.SoundMode, "Splitscreen",
+            category, "Sound Panning", order += 1, acceptableValues: GlobalSettings.SoundModes);
     }
 
     public override bool Unload()

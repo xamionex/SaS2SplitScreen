@@ -14,6 +14,11 @@ public static class GlobalSettings
 
     public static ConfigEntry<bool> AutoDisableWhenClose;
     public static ConfigEntry<bool> AutoDisableInBossFights;
+    public static ConfigEntry<string> SoundMode;
+    public const string SoundNearest = "Nearest Player";
+    public const string SoundCentered = "Centered";
+    public const string SoundHalves = "Screen Halves";
+    public static readonly string[] SoundModes = [SoundNearest, SoundCentered, SoundHalves];
     public static ConfigEntry<string> AutoDisableDistanceMode;
     public static ConfigEntry<int> AutoDisableCustomDistance;
 
@@ -32,6 +37,10 @@ public static class GlobalSettings
         AutoDisableInBossFights = cfg.Bind(section, "AutoDisableInBossFights", true,
             "Temporarily switches back to the normal shared screen whenever the game itself takes over the camera: boss arenas, boss intros, cutscenes, NPC and script focus, death and level-up messages, resting.\n" +
             "Only happens while the players are close (see AutoDisableDistanceMode); players who are far apart keep their own halves, because one shared camera can't show both.");
+        SoundMode = cfg.Bind(section, "SoundMode", SoundNearest,
+            new ConfigDescription(
+                "How positional sounds are panned in co-op. Nearest Player pans around the closer player, Centered plays everything in the middle, Screen Halves pans into the closer player's half (P1 left, P2 right).",
+                new AcceptableValueList<string>(SoundModes)));
         AutoDisableDistanceMode = cfg.Bind(section, "AutoDisableDistanceMode", ModeScreenWidth,
             new ConfigDescription(
                 "What counts as \"close\" for both auto-disable options.\n" +

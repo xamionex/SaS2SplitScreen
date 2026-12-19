@@ -40,6 +40,13 @@ internal static class SoundGetPanSplitPatch
         if (GameState.state != 1) return;
         if (!SplitscreenPatch.HasP2) return;
 
+        var mode = GlobalSettings.SoundMode?.Value;
+        if (mode == GlobalSettings.SoundCentered)
+        {
+            __result = 0f;
+            return;
+        }
+
         var halfWorld = ScrollManager.maxReal.X - ScrollManager.midReal.X;
         if (halfWorld <= 0f) return;
 
@@ -52,6 +59,9 @@ internal static class SoundGetPanSplitPatch
 
         __result = Math.Max(-1f, Math.Min(1f,
             (loc.X - nearestCentreX) / halfWorld));
+
+        if (mode == GlobalSettings.SoundHalves)
+            __result = __result * 0.5f + (dist1 <= dist2 ? -0.5f : 0.5f);
     }
 }
 
