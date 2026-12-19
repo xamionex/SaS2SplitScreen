@@ -15,6 +15,17 @@ public static class GlobalSettings
     public static ConfigEntry<bool> AutoDisableWhenClose;
     public static ConfigEntry<bool> AutoDisableInBossFights;
     public static ConfigEntry<string> SoundMode;
+    public static ConfigEntry<string> PlayerProgress;
+    public static ConfigEntry<string> LootMode;
+    public static ConfigEntry<bool> MenuScalingEnabled;
+    public static ConfigEntry<float> MenuScale;
+    public static ConfigEntry<float> SkillTreeScale;
+    public const string ModeVanilla = "Vanilla";
+    public const string ModeMerge = "Merge";
+    public const string ModeReplace = "Replace";
+    public const string ModePersonal = "Personal";
+    public static readonly string[] ProgressModes = [ModeVanilla, ModeMerge, ModeReplace];
+    public static readonly string[] LootModes = [ModeVanilla, ModePersonal];
     public const string SoundNearest = "Nearest Player";
     public const string SoundCentered = "Centered";
     public const string SoundHalves = "Screen Halves";
@@ -41,6 +52,22 @@ public static class GlobalSettings
             new ConfigDescription(
                 "How positional sounds are panned in co-op. Nearest Player pans around the closer player, Centered plays everything in the middle, Screen Halves pans into the closer player's half (P1 left, P2 right).",
                 new AcceptableValueList<string>(SoundModes)));
+        PlayerProgress = cfg.Bind(section, "PlayerProgress", ModeVanilla,
+            new ConfigDescription(
+                "How the host's world progress is copied to Player 2 when their character is loaded. Vanilla copies nothing. Merge keeps Player 2's progress and adds the host's, with the host's keys and abilities. Replace overwrites Player 2's world progress with the host's. The result is saved to Player 2's character, so back it up first.",
+                new AcceptableValueList<string>(ProgressModes)));
+        LootMode = cfg.Bind(section, "LootMode", ModeVanilla,
+            new ConfigDescription(
+                "Who receives map pickups in local co-op. Vanilla gives both players every pickup. Personal gives it to the player who picks it up. Keys, materials and abilities are always shared.",
+                new AcceptableValueList<string>(LootModes)));
+        MenuScalingEnabled = cfg.Bind(section, "MenuScalingEnabled", false,
+            "Shrink the in-game menus while the view is split. The skill tree has its own scale.");
+        MenuScale = cfg.Bind(section, "MenuScale", 0.85f,
+            new ConfigDescription("Size of the in-game menus except the skill tree while the view is split and Menu Scaling is on. 1 is the normal size.",
+                new AcceptableValueRange<float>(0.5f, 1f)));
+        SkillTreeScale = cfg.Bind(section, "SkillTreeScale", 1f,
+            new ConfigDescription("Size of the skill tree while the view is split. 1 is the normal size.",
+                new AcceptableValueRange<float>(0.5f, 1f)));
         AutoDisableDistanceMode = cfg.Bind(section, "AutoDisableDistanceMode", ModeScreenWidth,
             new ConfigDescription(
                 "What counts as \"close\" for both auto-disable options.\n" +

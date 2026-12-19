@@ -24,6 +24,14 @@ Players on different layers (for example one inside a cave) are never merged. Th
 
 Sound Panning picks how positional sounds are placed in co-op: Nearest Player (default), Centered, or Screen Halves (P1 left, P2 right).
 
+## Co-op options
+
+All of these default to the game's own behaviour.
+
+- Player 2 Progress: Merge or Replace copies the host's world progress to Player 2 when their character is loaded, so bosses the host beat stay beaten. Both characters must be on the same New Game+ level. The result is saved to Player 2's character, so back it up first.
+- Loot: Personal gives a map pickup only to the player who picks it up. Keys, materials and abilities stay shared.
+- Menu Scaling, Menu Scale and Skill Tree Scale shrink menus while the view is split.
+
 ## Camera takeovers
 
 Boss intros, boss arenas, focus shots (cutscenes, NPC conversations, deaths), big messages and resting move the camera in vanilla. \

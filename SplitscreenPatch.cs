@@ -115,7 +115,7 @@ internal static partial class SplitscreenPatch
         && IsLocalCoop();
 
     // SplitActive: the split view itself is on. Everything that draws, positions cameras or merges per-player state follows this; auto-disable (AutoDisablePatch) turns it off to hand the view back to vanilla.
-    private static bool SplitActive => ModActive && !_autoDisabled && !DiagForceMerged;
+    internal static bool SplitActive => ModActive && !_autoDisabled && !DiagForceMerged;
 
     internal static bool HasP2 { get; private set; }
 
@@ -209,19 +209,19 @@ internal static partial class SplitscreenPatch
         _iccColorReadSucceeded = _iccMainColorProp != null && _iccCoopColorProp != null;
     }
 
-    private static bool IsLocalCoop()
+    internal static bool IsLocalCoop()
     {
         if (IsLocalCoopModeMethod == null) return false;
         return (bool)IsLocalCoopModeMethod.Invoke(null, null);
     }
 
-    private static Player MainPlayer()
+    internal static Player MainPlayer()
     {
         if (GetMainPlayerMethod == null) return null;
         return (Player)GetMainPlayerMethod.Invoke(null, null);
     }
 
-    private static Player CoopPlayer()
+    internal static Player CoopPlayer()
     {
         if (GetLocalCoopPlayerMethod == null) return null;
         return (Player)GetLocalCoopPlayerMethod.Invoke(null, null);

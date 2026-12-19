@@ -84,6 +84,16 @@ public class SaS2SplitScreen : BasePlugin
             category, "Custom Distance (meters)", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.SoundMode, "Splitscreen",
             category, "Sound Panning", order += 1, acceptableValues: GlobalSettings.SoundModes);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.PlayerProgress, "Splitscreen",
+            category, "Player 2 Progress", order += 1, acceptableValues: GlobalSettings.ProgressModes);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.LootMode, "Splitscreen",
+            category, "Loot", order += 1, acceptableValues: GlobalSettings.LootModes);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.MenuScalingEnabled, "Splitscreen",
+            category, "Menu Scaling", order += 1);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.MenuScale, "Splitscreen",
+            category, "Menu Scale", order += 1);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.SkillTreeScale, "Splitscreen",
+            category, "Skill Tree Scale", order += 1);
     }
 
     public override bool Unload()
