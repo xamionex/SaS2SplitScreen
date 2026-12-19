@@ -9,6 +9,7 @@ public static class GlobalSettings
     public const string ModeCustomDistance = "Custom Distance";
     public static ConfigEntry<bool> SplitscreenEnabled;
     public static ConfigEntry<bool> IndependentDoors;
+    public static ConfigEntry<bool> ControllerJoinsAsPlayer2;
     public static ConfigEntry<bool> Diagnostics;
     public static readonly string[] DistanceModes = [ModeScreenWidth, ModeCustomDistance];
 
@@ -42,6 +43,9 @@ public static class GlobalSettings
         IndependentDoors = cfg.Bind(section, "Allow P1 and P2 to travel through doors independently", true,
             "When enabled, walking through a layer-change door moves only the triggering player.\n" +
             "The other player stays where they are.");
+        ControllerJoinsAsPlayer2 = cfg.Bind(section, "ControllerJoinsAsPlayer2", true,
+            "When Player 1 starts with the keyboard or mouse, the first controller can join as Player 2, like in Salt and Sanctuary.\n" +
+            "If it does not join, it controls Player 1 together with the keyboard once the game loads. When disabled, the first controller always belongs to Player 1.");
         AutoDisableWhenClose = cfg.Bind(section, "AutoDisableWhenClose", false,
             "Temporarily switches back to the normal shared screen while the players are close together, and splits again as soon as they move apart.\n" +
             "\"Close\" is decided by AutoDisableDistanceMode. Players on different layers (one inside a cave, one outside) are never merged.");

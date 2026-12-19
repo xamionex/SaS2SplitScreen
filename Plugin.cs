@@ -74,6 +74,8 @@ public class SaS2SplitScreen : BasePlugin
             "Splitscreen", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.IndependentDoors, "Splitscreen", category,
             "Allow P1/2 to travel through doors independently", order += 1);
+        SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.ControllerJoinsAsPlayer2, "Splitscreen", category,
+            "First Controller Can Be Player 2", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.AutoDisableWhenClose, "Splitscreen", category,
             "Auto-Disable When Players Are Close", order += 1);
         SaS2ModOptions.SaS2ModOptions.RegisterConfig(GlobalSettings.AutoDisableInBossFights, "Splitscreen",

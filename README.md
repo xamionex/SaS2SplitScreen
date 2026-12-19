@@ -24,6 +24,12 @@ Players on different layers (for example one inside a cave) are never merged. Th
 
 Sound Panning picks how positional sounds are placed in co-op: Nearest Player (default), Centered, or Screen Halves (P1 left, P2 right).
 
+## Keyboard and controller
+
+First Controller Can Be Player 2 (on by default) works like Salt and Sanctuary: start with the keyboard or mouse, then press A (Cross) on the first controller to join as Player 2. \
+If the controller does not join, it controls Player 1 together with the keyboard once the game loads. \
+Starting with the controller still makes it Player 1. The controller has to be connected before Player 1 starts.
+
 ## Co-op options
 
 All of these default to the game's own behaviour.
